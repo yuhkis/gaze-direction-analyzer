@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>視線解析 ｜ 測定値の比較</title>
+<link rel="stylesheet" href="review.css">
+<link rel="stylesheet" href="analysis.css">
+<link rel="stylesheet" href="angles.css"><link rel="stylesheet" href="method.css"><link rel="stylesheet" href="frames.css">
+<header>
+ <div class="bar">
+ <div class="brand"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="16" cy="16" rx="14" ry="9"/><circle cx="16" cy="16" r="5"/><path d="M16 1v8m0 14v8"/></svg>視線解析</div>
+ <span class="subtitle">研究用　0.9.4</span><div class="grow"></div>
+ <span id="sync">動画は外部に送信しません</span>
+ <label class="button" id="pick">動画を開く<input id="file" type="file" accept="video/*"></label>
+ </div>
+</header>
+<main>
+ <div class="top row"><h1 id="filename">動画を選択してください</h1><span id="info"></span><div class="grow"></div><span id="state" role="status">準備中</span></div>
+ <div class="layout">
+  <section class="viewer">
+   <div class="row toolbar"><div class="toggle"><button id="eyes" aria-pressed="true">目元</button><button id="full" aria-pressed="false">全体</button></div>
+    <div class="grow"></div><label><input type="checkbox" id="lines" checked>基準線と円</label><label><input type="checkbox" id="points" checked>輪郭と虹彩中心</label></div>
+   <div class="stage">
+    <canvas id="image" width="1600" height="576" aria-label="解析中の映像"></canvas><video id="video" playsinline muted preload="auto" hidden></video>
+    <div class="sideNames"><span id="side1"></span><span id="side2"></span></div>
+   </div>
+   <div class="legend row"><span><i class="dot"></i>虹彩中心の推定位置</span><span><i class="ring"></i>「前」の範囲</span><div class="grow"></div><span id="open" hidden></span><span id="clock">0.000 秒</span></div>
+   <div class="frameRow"><button id="prevFrame">前のフレーム</button><label>フレーム番号 <input id="frameNo" type="number" min="0" step="1" value="0" aria-label="フレーム番号（0始まり）"></label><button id="seekFrame">移動</button><button id="nextFrame">次のフレーム</button><span id="pts"></span></div>
+   <input type="range" id="scrub" min="0" max="1" step="1" value="0" aria-label="動画の位置">
+   <div class="row transport"><button id="play" class="primary">▶ 再生</button><button id="prev">−0.1 秒</button><button id="next">＋0.1 秒</button><div class="grow"></div><label><input type="number" id="time" aria-label="移動先の秒数" step=".000001" min="0" value="0"> 秒</label><button id="jump">移動</button></div>
+   <div class="row calibration">
+    <div class="refbox"><span>「前」の基準時点</span><strong id="reference">未登録</strong></div>
+    <button id="back">基準に戻る</button><button id="register">「前」として登録</button>
+    <div class="grow"></div><label>元動画の左右反転 <select id="mirror"><option value="">未指定</option><option value="no">なし</option><option value="yes">あり</option></select></label>
+   </div>
+  </section>
+  <section class="analysis">
+   <div class="row"><h2>視線方向の推定</h2><span class="muted">頭に対する眼の向き（本人から見た方向）</span></div>
+   <div class="assessment">
+    <div class="compass"><canvas id="plot" width="520" height="450" aria-label="左右眼の変位を平均した位置。本人の左が0度、上が90度"></canvas>
+      <label>外周 <select id="scale" aria-label="図の外周の目盛"><option>25%</option><option>50%</option><option>100%</option></select></label>
+    </div>
+    <div class="metrics">
+     <div><strong id="label">—</strong><span id="relation"></span></div>
+     <div class="distance"><div>基準点からの距離</div><strong id="distance">—</strong></div>
+     <div id="compare"></div>
+     <div id="over"></div>
+    </div>
+   </div>
+   <div class="radius row"><label for="radius">「前」の半径</label><input id="radius" type="range" min="0" max="40" step="0.1" value="8"><input id="r" aria-label="前の半径（%）" type="number" step=".1" min="0" max="40" value="8">%</div>
+   <div class="radiusChoices" role="group" aria-label="「前」の半径の候補"><button id="radius3">3%</button><button id="radius8">8%</button><button id="radius18">18%</button><span>半径の候補</span></div>
+   <details id="eyeValues"><summary>左右眼の測定値と算出方法</summary>
+   <div class="units"><b>片目ごとに、目頭から目尻までの幅を100%とします。</b></div>
+   <table><caption>左右眼の測定値<span>横は左、縦は上がプラス</span></caption>
+   <thead><tr><th>本人基準</th><th>目の幅</th><th>眼瞼開度</th><th>横のずれ</th><th>縦のずれ</th></tr></thead>
+   <tbody><tr><th>左眼</th><td id="lw"></td><td id="lo"></td><td id="lx"></td><td id="ly"></td></tr>
+   <tr><th>右眼</th><td id="rw"></td><td id="ro"></td><td id="rx"></td><td id="ry"></td></tr></tbody>
+   <tfoot><tr><th colspan="3">両眼の平均</th><td id="x"></td><td id="y"></td></tr></tfoot></table>
+   <div class="explain">
+    <p>それぞれの目で、目頭と目尻の中点から虹彩中心までの位置を、その時点の目の幅で割ります。登録時との差を横・縦に分け、左右眼で平均します。</p>
+    <p id="formula"></p>
+    <p>眼瞼開度は上下のまぶたの間隔を目の幅で割った値です。閉眼中にも虹彩中心の推定値が出るので、元の映像と照合してください。</p></div>
+   </details>
+  </section>
+ </div>
+ <section class="export">
+  <div class="row settings"><h2>解析と集計</h2><span id="rangeInfo"></span><div id="rangeFields"><label>開始 <input type="number" id="start" min="0" value="0" step=".000001"> 秒</label><label>終了 <input type="number" id="end" min="0" step=".000001"> 秒</label></div><div id="stepFields" role="group" aria-label="解析の間隔"><label for="interval">解析の間隔</label><input id="interval" type="number" min="1" max="60000" value="100" step="1" required><div class="toggle"><button id="unitMs" aria-pressed="true">ミリ秒</button><button id="unitFrame" aria-pressed="false">フレーム</button></div><span>ごと</span><span id="stepAbout"></span></div><div class="grow"></div><button class="primary" id="run">解析する</button><button id="save" disabled>CSVを保存</button></div>
+  <div id="frameState" role="alert" hidden></div><div id="summary" role="status"></div>
+ </section>
+ <footer>閉眼や反射がある場面では、推定点と映像を照合してください。距離は画像上の相対位置から求めた値です。</footer>
+</main>
+<script src="lib/vision.js"></script><script src="lib/assets.js"></script><script src="detector.js"></script><script src="lib/mediabunny-1.24.1.min.js"></script><script src="frames.js"></script><script src="angles.js"></script><script src="method.js"></script><script src="lib/sha256.js"></script><script src="provenance.js"></script><script src="app.js"></script><script src="review.js"></script>
+<script src="blink.js"></script><script src="trend.js"></script><script src="analysis.js"></script>
+</html>

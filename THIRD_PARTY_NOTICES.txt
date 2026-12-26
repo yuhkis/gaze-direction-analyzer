@@ -1,0 +1,20 @@
+同梱しているソフトウェア（それぞれのライセンスに従います）
+
+・MediaPipe Tasks Vision 0.10.22-rc.20250304（lib/vision.js、lib/assets.js）
+  Apache License 2.0。全文は lib/LICENSE.txt
+  オフラインで使えるように、読み込み方法を変えています。
+  https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.22-rc.20250304.tgz
+
+・Face Landmarker モデル float16 v1（lib/assets.js）
+  Apache License 2.0。全文は lib/LICENSE.txt
+  https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+
+・Mediabunny 1.24.1（lib/mediabunny-1.24.1.min.js）
+  Mozilla Public License 2.0。全文は lib/mediabunny-LICENSE.txt
+  元のソースコードは次から入手できます。
+  https://registry.npmjs.org/mediabunny/-/mediabunny-1.24.1.tgz
+  このファイル自体を修正して配るときは、修正後のソースコードも、
+  同じライセンスで入手できるようにする必要があります。
+
+・@noble/hashes 1.8.0 の sha256（lib/sha256.js）
+  MIT License。全文はファイルの先頭

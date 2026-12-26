@@ -1,0 +1,32 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>正面と8方向の確認</title><style>
+@page{size:A4;margin:11mm 14mm}*{box-sizing:border-box}body{font:10.6pt/1.55 "Hiragino Sans",sans-serif;color:#1b2a33;margin:0}
+h1{font-size:17pt;margin:0;color:#12384d}h2{font-size:12pt;margin:3.2mm 0 1mm;color:#0d5c5c;border-top:.3mm solid #0d7a7a;padding-top:1.6mm}
+p{margin:.8mm 0}ol,ul{margin:.6mm 0;padding-left:5.5mm}.g{display:grid;grid-template-columns:1fr 76mm;gap:5mm;align-items:start}svg{width:100%}
+table{border-collapse:collapse;width:100%;margin-top:1.5mm}th,td{border:.2mm solid #8fa3ae;padding:.9mm 2mm;text-align:left;height:6.6mm}th{background:#eaf1f4;font-size:9.5pt}
+.s{font-size:9pt;color:#465862}.m{display:flex;gap:8mm;margin-top:1.5mm}.m span{flex:1;border-bottom:.2mm solid #465862}</style>
+<h1>正面と8方向の確認</h1>
+<p>決めた順に印を見て、アプリの判定が見た方向と合うかを調べます。測るのは<b>頭に対する眼の向き</b>です。左右はすべて<b>映っている本人から見た向き</b>で表します。</p>
+<div class="g"><div>
+<h2>1　準備</h2><ul>
+<li>壁かホワイトボードに、右の図のように1〜8の印を貼る。中央から各45 cm。斜めの印は、中央から横に32 cm、縦に32 cm。</li>
+<li>スマホを中央のすぐ前に縦向きで固定する。レンズを眼の高さに合わせ、レンズを「正面」とする。</li>
+<li>レンズから眼まで1 m。背面カメラの2倍で、1080p以上。顔全体を大きく入れ、眼鏡の反射を避ける。</li></ul>
+<h2>2　撮影（約1分）</h2><ol>
+<li>頭を動かさず、<b>眼だけ</b>を動かす。</li>
+<li>正面を3秒見る。続けて「1を3秒 → 正面を3秒」「2を3秒 → 正面を3秒」と、8まで進む。</li>
+<li>瞬きは、正面に戻ったときにする。</li></ol>
+</div><div><svg viewBox="-24 0 348 300" role="img" aria-label="中央の正面と、45cm離した8つの印の配置">
+<circle cx="150" cy="150" r="108" fill="none" stroke="#c5d3dc" stroke-dasharray="4 4"/>
+<line x1="163" y1="150" x2="242" y2="150" stroke="#667"/><text x="203" y="144" font-size="12" text-anchor="middle">45 cm</text>
+<circle cx="150" cy="150" r="12" fill="#c8500a"/><text x="150" y="178" font-size="12" font-weight="700" text-anchor="middle">正面</text><text x="150" y="192" font-size="11" text-anchor="middle">（スマホのレンズ）</text><circle cx="150.0" cy="42.0" r="15" fill="#1d5c8f"/><text x="150.0" y="47.5" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">1</text><text x="150.0" y="19.0" font-size="12" text-anchor="middle">上</text><circle cx="226.4" cy="73.6" r="15" fill="#1d5c8f"/><text x="226.4" y="79.1" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">2</text><text x="245.5" y="58.5" font-size="12" text-anchor="start">右上</text><circle cx="258.0" cy="150.0" r="15" fill="#1d5c8f"/><text x="258.0" y="155.5" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">3</text><text x="285.0" y="154.0" font-size="12" text-anchor="start">右</text><circle cx="226.4" cy="226.4" r="15" fill="#1d5c8f"/><text x="226.4" y="231.9" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">4</text><text x="245.5" y="249.5" font-size="12" text-anchor="start">右下</text><circle cx="150.0" cy="258.0" r="15" fill="#1d5c8f"/><text x="150.0" y="263.5" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">5</text><text x="150.0" y="289.0" font-size="12" text-anchor="middle">下</text><circle cx="73.6" cy="226.4" r="15" fill="#1d5c8f"/><text x="73.6" y="231.9" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">6</text><text x="54.5" y="249.5" font-size="12" text-anchor="end">左下</text><circle cx="42.0" cy="150.0" r="15" fill="#1d5c8f"/><text x="42.0" y="155.5" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">7</text><text x="15.0" y="154.0" font-size="12" text-anchor="end">左</text><circle cx="73.6" cy="73.6" r="15" fill="#1d5c8f"/><text x="73.6" y="79.1" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">8</text><text x="54.5" y="58.5" font-size="12" text-anchor="end">左上</text></svg><p class="s" style="text-align:center">撮られる人から見た配置</p></div></div>
+<h2>3　アプリで確認（視線解析 0.9.4の review.html）</h2><ol>
+<li>［動画を開く］で動画を選び、［元動画の左右反転］を「なし」にする（背面カメラの場合）。</li>
+<li>最初に正面を見ている場面で、眼が開いていることを確かめて［「前」として登録］を押す。</li>
+<li>半径8%、境界は8等分のまま変えずに［解析する］を押す。</li>
+<li>各印を見ている3秒間の<b>中ほど</b>に移動し、判定と距離を下の表に書く。閉眼や反射は避ける。</li>
+<li>［CSVを保存］で結果を残す。使った半径、8方向の境界、詳細設定の値も一緒に保存される。</li></ol>
+<h2>4　記録</h2>
+<div class="m"><span>記号</span><span>撮影日</span><span>眼鏡　あり ・ なし</span></div>
+<table><tr><th style="width:23%">見た印</th><th style="width:17%">アプリの判定</th><th style="width:14%">距離（%）</th><th style="width:11%">合う ○×</th><th>気づいたこと（頭の動き、反射など）</th></tr><tr><td>1　上</td><td></td><td></td><td></td><td></td></tr><tr><td>2　右上</td><td></td><td></td><td></td><td></td></tr><tr><td>3　右</td><td></td><td></td><td></td><td></td></tr><tr><td>4　右下</td><td></td><td></td><td></td><td></td></tr><tr><td>5　下</td><td></td><td></td><td></td><td></td></tr><tr><td>6　左下</td><td></td><td></td><td></td><td></td></tr><tr><td>7　左</td><td></td><td></td><td></td><td></td></tr><tr><td>8　左上</td><td></td><td></td><td></td><td></td></tr><tr><td>最後の正面</td><td></td><td></td><td></td><td></td></tr></table>
+<p><b>合った数　　　　／ 9</b>　　<span class="s">最初の正面は基準に使うため数えない。違っても設定は変えず、そのまま記録する。</span></p>
+</html>

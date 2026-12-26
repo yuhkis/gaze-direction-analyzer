@@ -1,0 +1,11 @@
+#definitions .gazeMethod{margin-bottom:18px}
+#definitions .gazeMethod h3{margin-top:0}
+#definitions .gazeMethod .methodPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+#definitions .gazeMethod figure{margin:0;padding:11px 14px 12px;background:#f2f6f9;border-radius:8px}
+#definitions .gazeMethod figcaption{font-size:15px;font-weight:650}
+#definitions .gazeMethod svg{display:block;width:100%;height:auto;max-width:360px;margin:6px auto}
+#definitions .gazeMethod figure p{margin:0}
+@media(max-width:680px){
+ #definitions .gazeMethod .methodPair{grid-template-columns:minmax(0,1fr)}
+ #definitions .gazeMethod figure{padding-inline:10px}
+}

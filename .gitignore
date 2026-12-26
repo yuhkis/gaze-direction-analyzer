@@ -1,0 +1,26 @@
+# 動画、画像、測定結果は登録しない
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.m4v
+*.webm
+*.avi
+*.mkv
+*.wav
+*.m4a
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.heic
+*.eaf
+*.pfsx
+*.csv
+*.tsv
+*.xlsx
+*.pdf
+*.zip
+/dist/
+/.local/
+.DS_Store
+__pycache__/

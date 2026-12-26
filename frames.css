@@ -1,0 +1,13 @@
+.frameRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:5px 0}.frameRow button{font-size:13px;padding:6px 9px}#frameNo{width:76px}#pts{font-size:13px;color:#0b6462;font-weight:600;margin-left:auto}
+#frameState{color:#496678;font-size:13px;margin:10px 0 5px}#time,#start,#end{width:109px}
+#blinkTotals{font-size:14px}
+.viewer .transport,.viewer .calibration{flex-wrap:wrap}
+.viewer{grid-template-rows:auto 1fr auto auto auto auto auto}
+#angles summary{font-size:14px}#angles{background:#f3f7fa;padding:6px 10px;border-radius:6px}
+#angles summary:focus-visible,.frameRow button:focus-visible{outline:2px solid #056466}
+@media(max-width:1100px){.frameRow{gap:5px}.frameRow button{padding:6px}.frameRow label{font-size:12px}#pts{margin-left:0}.bar .subtitle{display:none}}
+@media(max-width:550px){.frameRow label{order:1}#seekFrame{order:1}#pts{order:2}#eyeStrip button span{font-size:12px}.settings{gap:6px}}
+#estimateContext,#compareInfo{font-size:13px;line-height:1.55;background:#fff3df;border-radius:6px;color:#87450d;padding:8px 12px;margin:9px 0}
+#compareInfo{background:#edf4fa;color:#284f6d}
+#estimateContext[hidden],#compareInfo[hidden]{display:none}
+#eventTitle{font-weight:620}
